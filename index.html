@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow Up Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --pink-light: #fdf2f4;
+  --pink-medium: #f8d7dd;
+  --pink-dark: #e8a0b0;
+  --pink-accent: #d4708a;
+  --pink-deep: #c25577;
+  --text-dark: #2d2d2d;
+  --text-medium: #555;
+  --text-light: #888;
+  --bg-white: #ffffff;
+  --border: #f0e0e4;
+  --shadow: rgba(200,150,160,0.1);
+}
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--pink-light);
+  color: var(--text-dark);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Header Banner */
+.header-banner {
+  display: flex;
+  height: 100px;
+  overflow: hidden;
+}
+.header-banner img, .header-banner .banner-placeholder {
+  flex: 1;
+  object-fit: cover;
+  height: 100%;
+}
+.banner-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.banner-placeholder:nth-child(1) { background: linear-gradient(135deg, #f5c6d0, #e8a0b0); }
+.banner-placeholder:nth-child(2) { background: linear-gradient(135deg, #f0d0d8, #e8b8c4); }
+.banner-placeholder:nth-child(3) { background: linear-gradient(135deg, #edd5d0, #dfc0b8); }
+.banner-placeholder:nth-child(4) { background: linear-gradient(135deg, #f2e0d8, #e8d0c4); }
+.banner-quote {
+  flex: 1;
+  background: linear-gradient(135deg, #fef0e8, #fce8d8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  color: var(--text-dark);
+  text-align: center;
+  padding: 10px;
+  line-height: 1.3;
+}
+.heart-overlay {
+  position: absolute;
+  left: 50px;
+  top: 70px;
+  font-size: 40px;
+  color: var(--pink-accent);
+  opacity: 0.7;
+}
+
+/* Title */
+.page-title {
+  padding: 20px 30px 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+.title-divider {
+  height: 3px;
+  background: linear-gradient(to right, var(--pink-dark), var(--pink-medium), transparent);
+  margin: 0 30px 15px;
+}
+
+/* Widget Bar */
+.widget-bar {
+  display: flex;
+  gap: 12px;
+  padding: 0 30px 20px;
+  align-items: center;
+}
+.clock-widget {
+  background: var(--pink-deep);
+  color: white;
+  border-radius: 14px;
+  padding: 14px 20px;
+  min-width: 120px;
+  text-align: center;
+}
+.clock-time {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+}
+.clock-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-top: 4px;
+  opacity: 0.85;
+}
+.photo-thumb {
+  width: 100px;
+  height: 70px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--pink-medium), #e8c8d0);
+}
+.motto-badge {
+  background: var(--pink-light);
+  border: 2px solid var(--pink-medium);
+  border-radius: 14px;
+  padding: 12px 20px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 16px;
+  color: var(--pink-deep);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Main Layout */
+.main-layout {
+  display: grid;
+  grid-template-columns: 170px 1fr 220px;
+  gap: 16px;
+  padding: 0 30px 30px;
+  min-height: 800px;
+}
+
+/* Left Sidebar */
+.left-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nav-section h3 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-medium);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-section h3 .icon { color: var(--pink-accent); }
+.nav-item {
+  padding: 4px 0;
+  font-size: 12.5px;
+  color: var(--text-medium);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+.nav-item:hover { color: var(--pink-deep); }
+.nav-item .ni { font-size: 11px; opacity: 0.6; }
+.instructions-link {
+  font-size: 12px;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-white);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.card-title {
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-title .icon { color: var(--pink-accent); font-size: 14px; }
+
+/* Today Plan Card */
+.today-plan-card {
+  background: var(--bg-white);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+.today-plan-label {
+  font-size: 11px;
+  background: #f5f0ee;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+.daily-plan-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-style: italic;
+  margin-bottom: 4px;
+}
+.plan-date { font-size: 11px; color: var(--text-light); }
+.plan-tasks { font-size: 11px; color: var(--text-medium); }
+.plan-progress {
+  height: 4px;
+  background: #f0e0e4;
+  border-radius: 2px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+.plan-progress-fill {
+  height: 100%;
+  background: var(--pink-deep);
+  border-radius: 2px;
+}
+.new-page-btn {
+  font-size: 11px;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 6px 0;
+}
+.new-page-btn:hover { color: var(--pink-accent); }
+
+/* Balance Card */
+.balance-card { margin-top: 0; }
+.balance-label {
+  font-size: 10px;
+  color: var(--text-light);
+  text-transform: uppercase;
+}
+.balance-amount {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+.balance-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.balance-sub { font-size: 11px; }
+.balance-sub span { display: block; }
+.balance-sub .label { color: var(--pink-accent); font-size: 10px; font-style: italic; }
+
+/* Reading Card */
+.reading-card .book-cover {
+  width: 70px;
+  height: 95px;
+  background: linear-gradient(135deg, #e8d8c8, #d0c0b0);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: var(--text-medium);
+  text-align: center;
+  padding: 5px;
+}
+.book-title { font-size: 12px; font-weight: 500; margin-top: 4px; }
+.book-author { font-size: 11px; color: var(--text-light); }
+
+/* Center Content */
+.center-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Quote Section */
+.quote-section {
+  background: var(--bg-white);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+.quote-header {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.quote-input {
+  width: 100%;
+  border: none;
+  border-left: 3px solid var(--pink-medium);
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--text-light);
+  font-style: italic;
+  outline: none;
+  font-family: inherit;
+}
+.quote-input:focus { border-left-color: var(--pink-accent); color: var(--text-dark); }
+
+/* Agenda / Calendar */
+.agenda-section {
+  background: var(--bg-white);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+.agenda-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.view-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 10px;
+}
+.view-tab {
+  padding: 5px 14px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  background: var(--bg-white);
+  transition: all 0.2s;
+}
+.view-tab:first-child { border-radius: 6px 0 0 6px; }
+.view-tab:last-child { border-radius: 0 6px 6px 0; }
+.view-tab.active { background: var(--pink-light); font-weight: 500; }
+.calendar-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.calendar-toolbar .month-title { font-size: 13px; font-weight: 600; }
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.toolbar-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-medium);
+  padding: 2px 4px;
+}
+.new-event-btn {
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 11px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.manage-link {
+  font-size: 11px;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+/* Calendar Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  font-size: 11px;
+}
+.cal-header {
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-light);
+  padding: 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.cal-day {
+  min-height: 68px;
+  padding: 4px;
+  border: 1px solid #f8f0f2;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.cal-day:hover { background: #fef8f9; }
+.cal-day.other-month { opacity: 0.35; }
+.cal-day .day-num {
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+.cal-day .day-num.today {
+  background: #e74c3c;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+}
+.cal-event {
+  font-size: 9.5px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-event.health { background: #e8f5e9; color: #388e3c; border-left: 2px solid #4caf50; }
+.cal-event.academic { background: #fff3e0; color: #e65100; border-left: 2px solid #ff9800; }
+.cal-event.event-type { background: #e3f2fd; color: #1565c0; border-left: 2px solid #2196f3; }
+.cal-event.food { background: #fce4ec; color: #c62828; border-left: 2px solid #e91e63; }
+.event-done {
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 1px;
+}
+.event-done.checked { color: #4caf50; }
+.event-done.unchecked { color: var(--text-light); }
+
+/* Habit Tracker */
+.habit-section {
+  background: var(--bg-white);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+.habit-section .section-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.habit-section .section-title .icon { color: var(--pink-accent); }
+.habit-grid {
+  display: grid;
+  grid-template-columns: 90px repeat(7, 1fr) 50px;
+  gap: 4px;
+  align-items: center;
+  font-size: 11px;
+}
+.habit-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+.habit-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 12px;
+}
+.habit-check.checked {
+  background: var(--pink-accent);
+  color: white;
+}
+.habit-check.unchecked {
+  background: #f5f0f2;
+  border: 1px solid var(--border);
+}
+.habit-check.unchecked:hover { border-color: var(--pink-accent); }
+.habit-pct {
+  font-size: 11px;
+  color: var(--text-medium);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mini-bar {
+  height: 4px;
+  width: 30px;
+  background: #f0e0e4;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.mini-bar-fill {
+  height: 100%;
+  background: var(--pink-deep);
+  border-radius: 2px;
+}
+
+/* Goals */
+.goals-section {
+  background: var(--bg-white);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+.goal-cards {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.goal-card {
+  flex: 1;
+  min-width: 140px;
+  background: var(--pink-light);
+  border-radius: 10px;
+  padding: 12px;
+}
+.goal-card .goal-title {
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.goal-card .goal-pct {
+  font-size: 11px;
+  color: var(--text-light);
+}
+.goal-progress {
+  height: 4px;
+  background: #e8d8dc;
+  border-radius: 2px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+.goal-progress-fill {
+  height: 100%;
+  background: var(--pink-deep);
+  border-radius: 2px;
+}
+
+/* Academic Tasks */
+.tasks-section {
+  background: var(--bg-white);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #faf0f2;
+}
+.task-row:last-child { border-bottom: none; }
+.task-check-input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+.task-check-input:checked {
+  background: var(--pink-accent);
+  border-color: var(--pink-accent);
+}
+.task-check-input:checked::after {
+  content: '\2713';
+  color: white;
+  font-size: 11px;
+  position: absolute;
+  top: -1px;
+  left: 2px;
+}
+.task-text { flex: 1; font-size: 12px; }
+.task-text.done { text-decoration: line-through; color: var(--text-light); }
+.task-tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+.task-tag.medium { background: #fff3e0; color: #e65100; }
+.task-tag.high { background: #fce4ec; color: #c62828; }
+.task-tag.math { background: #e3f2fd; color: #1565c0; }
+.task-tag.biology { background: #e8f5e9; color: #388e3c; }
+
+/* Right Sidebar */
+.right-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.month-header {
+  background: var(--bg-white);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+.month-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-style: italic;
+  color: var(--text-dark);
+  text-align: right;
+}
+.month-info {
+  font-size: 11px;
+  color: var(--text-light);
+  text-align: right;
+  margin-top: 4px;
+  line-height: 1.6;
+}
+.month-info .greeting {
+  font-style: italic;
+  color: var(--pink-accent);
+}
+.month-progress {
+  margin-top: 8px;
+}
+.month-progress-label {
+  font-size: 10px;
+  color: var(--text-light);
+  display: flex;
+  justify-content: space-between;
+}
+.motivation-text {
+  font-size: 10px;
+  color: var(--pink-accent);
+  font-style: italic;
+  margin-top: 4px;
+  text-align: right;
+  padding: 4px 8px;
+  background: #fef5f7;
+  border-radius: 6px;
+}
+
+/* Routines */
+.routines-card {
+  background: var(--bg-white);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+.routine-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.routine-thumb {
+  width: 70px;
+  height: 55px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.routine-thumb.morning { background: linear-gradient(135deg, #f5e0d8, #e8c8b8); }
+.routine-thumb.evening { background: linear-gradient(135deg, #e8d0d8, #d8b8c4); }
+.routine-info .routine-name {
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.routine-info .routine-time {
+  font-size: 10px;
+  color: var(--text-light);
+}
+
+/* Week Plan */
+.week-plan-card {
+  background: var(--bg-white);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+.weekly-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-style: italic;
+}
+
+/* Meal Plan */
+.meal-plan-card {
+  background: var(--bg-white);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+
+/* Utility */
+.pink-heart { color: var(--pink-accent); }
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.filter-btn {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 2px;
+}
+.tag-pill {
+  font-size: 10px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.reset-link {
+  font-size: 11px;
+  color: var(--text-light);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.reset-link:hover { color: var(--pink-accent); }
+.add-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 12px;
+  padding: 6px 0;
+  color: var(--text-light);
+  font-family: inherit;
+}
+.this-month-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  background: var(--pink-light);
+  border: 1px solid var(--pink-medium);
+  border-radius: 20px;
+  padding: 3px 12px;
+  color: var(--pink-accent);
+}
+.this-week-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  background: #f5f0ee;
+  border-radius: 20px;
+  padding: 3px 12px;
+  color: var(--text-medium);
+}
+.current-week-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  background: #f5f0ee;
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+.today-tasks-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  background: var(--pink-light);
+  border: 1px solid var(--pink-medium);
+  border-radius: 20px;
+  padding: 3px 10px;
+  color: var(--pink-accent);
+}
+.ongoing-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  background: var(--pink-light);
+  border: 1px solid var(--pink-medium);
+  border-radius: 20px;
+  padding: 3px 10px;
+  color: var(--pink-accent);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--pink-medium); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Header Banner -->
+<div class="header-banner" style="position:relative;">
+  <div style="flex:1;position:relative;overflow:hidden;">
+    <img src="img/banner1.jpg" style="width:100%;height:100%;object-fit:cover;" alt="">
+    <span style="position:absolute;left:14px;bottom:6px;font-size:44px;color:#e8708a;filter:drop-shadow(0 0 4px rgba(255,255,255,0.6));">&#10084;</span>
+  </div>
+  <img src="img/banner2.jpg" style="flex:1;object-fit:cover;height:100%;" alt="">
+  <img src="img/banner3.jpg" style="flex:1;object-fit:cover;height:100%;" alt="">
+  <img src="img/banner4.jpg" style="flex:1;object-fit:cover;height:100%;" alt="">
+  <div class="banner-quote">I am in my<br>glow up era.</div>
+</div>
+
+<!-- Title -->
+<h1 class="page-title">Glow Up Planner. <span style="font-family:'Dancing Script',cursive;font-size:20px;color:var(--pink-accent);font-weight:400;margin-left:8px;">Sofia's Dashboard</span></h1>
+<div class="title-divider"></div>
+
+<!-- Widget Bar -->
+<div class="widget-bar">
+  <div class="clock-widget">
+    <div class="clock-time" id="clockTime">10:41</div>
+    <div class="clock-meta">
+      <span id="clockPeriod">PM</span>
+      <span id="clockDay">MONDAY</span>
+    </div>
+  </div>
+  <div class="photo-thumb"><img src="img/thumb1.jpg" style="width:100%;height:100%;object-fit:cover;" alt=""></div>
+  <div class="photo-thumb"><img src="img/thumb2.jpg" style="width:100%;height:100%;object-fit:cover;" alt=""></div>
+  <div class="photo-thumb"><img src="img/thumb3.jpg" style="width:100%;height:100%;object-fit:cover;" alt=""></div>
+  <div class="motto-badge">Hot girls<br>work hard.</div>
+</div>
+
+<!-- Main Layout -->
+<div class="main-layout">
+
+  <!-- Left Sidebar -->
+  <div class="left-sidebar">
+    <div class="instructions-link">&#9432; Instructions</div>
+
+    <div class="nav-section">
+      <h3><span class="icon">&#10084;</span> PLANNER</h3>
+      <div class="nav-item"><span class="ni">&#128197;</span> Daily planner</div>
+      <div class="nav-item"><span class="ni">&#128197;</span> Weekly planner</div>
+      <div class="nav-item"><span class="ni">&#128197;</span> Monthly plann...</div>
+    </div>
+
+    <div class="nav-section">
+      <h3><span class="icon">&#10084;</span> HEALTH</h3>
+      <div class="nav-item"><span class="ni">&#127860;</span> Meal Planner</div>
+      <div class="nav-item"><span class="ni">&#128170;</span> Workout</div>
+      <div class="nav-item"><span class="ni">&#10024;</span> Skincare</div>
+    </div>
+
+    <div class="nav-section">
+      <h3><span class="icon">&#10084;</span> LIFE</h3>
+      <div class="nav-item"><span class="ni">&#11088;</span> Goals</div>
+      <div class="nav-item"><span class="ni">&#128176;</span> Finance</div>
+      <div class="nav-item"><span class="ni">&#9776;</span> Habits & Routi...</div>
+      <div class="nav-item"><span class="ni">&#128218;</span> Student Planner</div>
+      <div class="nav-item"><span class="ni">&#128214;</span> Library</div>
+    </div>
+
+    <div class="nav-item" style="margin-top:4px;"><span class="ni">&#128196;</span> Today plan</div>
+
+    <!-- Today / Daily Plan -->
+    <div class="today-plan-card">
+      <div class="today-plan-label">&#128197; Today</div>
+      <div class="daily-plan-title">daily plan</div>
+      <div class="plan-date" id="planDate">December 1, 2025</div>
+      <div class="plan-tasks"><span id="taskCount">4</span> Tasks</div>
+      <div class="plan-progress"><div class="plan-progress-fill" style="width:50%"></div></div>
+      <div style="font-size:10px;color:var(--text-light);margin-top:2px;">50%</div>
+      <div class="new-page-btn">+ New page</div>
+    </div>
+
+    <!-- Balance -->
+    <div class="card balance-card">
+      <div class="card-title" style="margin-bottom:8px;">&#128179; Current balance</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+        <span class="tag-pill" style="background:#f5f0ee;">&#128091; My wallet</span>
+      </div>
+      <div style="font-size:11px;font-weight:500;">&#127975; Principal Bank account</div>
+      <div class="balance-label">Current Balance</div>
+      <div class="balance-amount">6 000 K&#269;</div>
+      <div class="balance-row">
+        <div class="balance-sub">
+          <span class="label">Total Income</span>
+          <span>2 200 K&#269;</span>
+        </div>
+        <div class="balance-sub">
+          <span class="label">Total Expenses</span>
+          <span>450 K&#269;</span>
+        </div>
+      </div>
+      <div class="new-page-btn">+ New page</div>
+    </div>
+
+    <!-- Currently Reading -->
+    <div class="card reading-card">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+        <span class="pink-heart">&#10084;</span>
+        <span style="font-size:12px;font-weight:500;">Currently reading</span>
+      </div>
+      <div class="tag-pill" style="background:#f5f0ee;margin-bottom:8px;">&#128214; Reading</div>
+      <div class="book-cover" style="background:none;padding:0;">
+        <img src="img/book.jpg" style="width:70px;height:95px;object-fit:cover;border-radius:4px;" alt="Book cover">
+      </div>
+      <div class="book-title">So Late in the Day</div>
+      <div class="book-author">&#9679; Claire Keegan</div>
+      <div class="plan-progress" style="margin-top:6px;"><div class="plan-progress-fill" style="width:70%;background:#c25577;"></div></div>
+      <div style="font-size:10px;color:var(--text-light);margin-top:2px;">70%</div>
+      <div class="new-page-btn">+ New page</div>
+    </div>
+  </div>
+
+  <!-- Center Content -->
+  <div class="center-content">
+    <!-- Quote -->
+    <div class="quote-section">
+      <div class="quote-header">&#10022; TODAY'S QUOTE</div>
+      <input class="quote-input" type="text" placeholder="Put your favorite quote here!" id="quoteInput">
+    </div>
+
+    <!-- Agenda -->
+    <div class="agenda-section">
+      <div class="agenda-title">&#128197; AGENDA</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div class="view-tabs">
+          <div class="view-tab active" onclick="setView(this)">&#128197; Calendar</div>
+          <div class="view-tab" onclick="setView(this)">&#9776; List</div>
+        </div>
+        <div class="toolbar-actions">
+          <div class="filter-bar">
+            <button class="filter-btn">&#9661;</button>
+            <button class="filter-btn">&#8597;</button>
+            <button class="filter-btn">&#9826;</button>
+            <button class="filter-btn">&#128269;</button>
+            <button class="filter-btn">&#8599;</button>
+            <button class="filter-btn">&#9776;</button>
+          </div>
+          <button class="new-event-btn" onclick="showNewEvent()">New</button>
+        </div>
+      </div>
+
+      <div class="calendar-toolbar">
+        <span class="month-title" id="calMonthTitle">December 2025</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="manage-link">&#128197; Manage in Calendar</span>
+          <button class="toolbar-btn" onclick="changeMonth(-1)">&#8249;</button>
+          <button class="toolbar-btn" onclick="goToday()">Today</button>
+          <button class="toolbar-btn" onclick="changeMonth(1)">&#8250;</button>
+        </div>
+      </div>
+
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <!-- Habit Tracker -->
+    <div class="habit-section">
+      <div class="section-header">
+        <div class="section-title"><span class="icon">&#10084;</span> This week Habit tracker</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div class="current-week-pill">&#9776; Current week</div>
+        <div class="toolbar-actions">
+          <div class="filter-bar">
+            <button class="filter-btn">&#9661;</button>
+            <button class="filter-btn">&#8597;</button>
+            <button class="filter-btn">&#9826;</button>
+            <button class="filter-btn">&#128269;</button>
+            <button class="filter-btn">&#8599;</button>
+            <button class="filter-btn">&#9776;</button>
+          </div>
+          <button class="new-event-btn">New</button>
+        </div>
+      </div>
+      <div class="habit-grid" id="habitGrid"></div>
+      <div class="new-page-btn" style="margin-top:6px;">+ New page</div>
+      <div class="reset-link" style="margin-top:4px;" onclick="resetHabits()">&#8635; Reset week</div>
+    </div>
+
+    <!-- Goals -->
+    <div class="goals-section">
+      <div class="section-header">
+        <div class="section-title"><span class="icon">&#10084;</span> In progress goals</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div class="ongoing-pill">&#9679; Ongoing goals</div>
+        <div class="toolbar-actions">
+          <div class="filter-bar">
+            <button class="filter-btn">&#9661;</button>
+            <button class="filter-btn">&#8597;</button>
+            <button class="filter-btn">&#9826;</button>
+            <button class="filter-btn">&#128269;</button>
+            <button class="filter-btn">&#8599;</button>
+            <button class="filter-btn">&#9776;</button>
+          </div>
+          <button class="new-event-btn">New</button>
+        </div>
+      </div>
+      <div class="goal-cards">
+        <div class="goal-card">
+          <div class="goal-title">&#9679; Complete 10,000 steps for 30 days</div>
+          <div class="goal-pct">90%</div>
+          <div class="goal-progress"><div class="goal-progress-fill" style="width:90%"></div></div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-title">&#9679; 60 days of journaling</div>
+          <div class="goal-pct">37%</div>
+          <div class="goal-progress"><div class="goal-progress-fill" style="width:37%"></div></div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-title">&#9679; Read 10 books</div>
+          <div class="goal-pct">20%</div>
+          <div class="goal-progress"><div class="goal-progress-fill" style="width:20%"></div></div>
+        </div>
+      </div>
+      <div class="new-page-btn" style="margin-top:8px;">+ New page</div>
+    </div>
+
+    <!-- Academic Tasks -->
+    <div class="tasks-section">
+      <div class="section-header">
+        <div class="section-title">&#128218; Academic Tasks</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div class="today-tasks-pill">&#9679; Today Tasks</div>
+        <div class="toolbar-actions">
+          <div class="filter-bar">
+            <button class="filter-btn">&#9661;</button>
+            <button class="filter-btn">&#8597;</button>
+            <button class="filter-btn">&#9826;</button>
+            <button class="filter-btn">&#128269;</button>
+            <button class="filter-btn">&#8599;</button>
+            <button class="filter-btn">&#9776;</button>
+          </div>
+          <button class="new-event-btn">New</button>
+        </div>
+      </div>
+      <div id="tasksList">
+        <div class="task-row">
+          <input type="checkbox" class="task-check-input" onchange="toggleTask(this)">
+          <span class="task-text">Exploring Mathematical models in Epidemiology</span>
+          <span class="task-tag medium">Medium</span>
+          <span class="task-tag math">Math</span>
+        </div>
+        <div class="task-row">
+          <input type="checkbox" class="task-check-input" onchange="toggleTask(this)">
+          <span class="task-text">Research presentation on CRISPR-Cas9</span>
+          <span class="task-tag high">High</span>
+          <span class="task-tag biology">Biology</span>
+        </div>
+      </div>
+      <div class="new-page-btn" style="margin-top:4px;">+ New page</div>
+    </div>
+  </div>
+
+  <!-- Right Sidebar -->
+  <div class="right-sidebar">
+    <div class="month-header">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+        <span class="this-month-pill"><span class="pink-heart">&#10084;</span> This month</span>
+      </div>
+      <div class="month-name" id="monthNameDisplay">december</div>
+      <div class="month-info">
+        <div class="greeting">Have a lovely day, Sofia &#10022;</div>
+        <div id="todayDateDisplay">Today is: December 1, 2025</div>
+        <div id="daysLeftDisplay">30 more days left! &#128150;</div>
+        <div class="month-progress">
+          <div class="month-progress-label"><span>3%</span><span>&#9644;&#9644;&#9644;&#9644;&#9644;</span></div>
+        </div>
+        <div class="motivation-text">I will see results if I stay consistent.</div>
+      </div>
+      <div class="new-page-btn">+ New page</div>
+    </div>
+
+    <!-- Routines -->
+    <div class="routines-card">
+      <div class="card-title" style="margin-bottom:10px;"><span class="pink-heart">&#10084;</span> My Routines</div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <button class="filter-btn" style="font-size:16px;">&#9776;</button>
+      </div>
+      <div class="routine-item">
+        <div class="routine-thumb morning"><img src="img/morning.jpg" style="width:100%;height:100%;object-fit:cover;" alt=""></div>
+        <div class="routine-info">
+          <div class="routine-name">&#127749; Morning routine</div>
+          <div class="routine-time">06:00-11:00</div>
+        </div>
+      </div>
+      <div class="routine-item">
+        <div class="routine-thumb evening"><img src="img/evening.jpg" style="width:100%;height:100%;object-fit:cover;" alt=""></div>
+        <div class="routine-info">
+          <div class="routine-name">&#127769; Evening routine</div>
+          <div class="routine-time">21:00-23:00</div>
+        </div>
+      </div>
+      <div class="new-page-btn">+ New page</div>
+    </div>
+
+    <!-- This Week Plan -->
+    <div class="week-plan-card">
+      <div class="card-title" style="margin-bottom:4px;">&#128197; This week plan</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+        <span class="this-week-pill">&#128197; This week</span>
+      </div>
+      <div class="weekly-title">weekly plan</div>
+      <div style="font-size:11px;color:var(--text-light);margin-top:4px;" id="weekPlanDate">December 1, 2025</div>
+      <div style="font-size:11px;color:var(--text-medium);margin-top:2px;">Goals</div>
+      <div style="font-size:10px;color:var(--text-light);">0%</div>
+      <div class="plan-progress"><div class="plan-progress-fill" style="width:0%"></div></div>
+      <div class="new-page-btn">+ New page</div>
+    </div>
+
+    <!-- Meal Plan -->
+    <div class="meal-plan-card">
+      <div class="card-title">&#127860; Today meal plan</div>
+      <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+        <span style="font-size:24px;">&#127860;</span>
+      </div>
+      <div style="display:flex;gap:4px;margin-top:4px;">
+        <button class="filter-btn">&#9776;</button>
+        <span style="font-size:10px;color:var(--text-light);">Edit filters</span>
+        <span style="font-size:10px;color:var(--text-light);margin-left:auto;">+ New page</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Clock
+function updateClock() {
+  const now = new Date();
+  let h = now.getHours();
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const period = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  document.getElementById('clockTime').textContent = h + ':' + m;
+  document.getElementById('clockPeriod').textContent = period;
+  const days = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+  document.getElementById('clockDay').textContent = days[now.getDay()];
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// Calendar
+const events = {
+  '2025-12-01': [{title:'Dentist appoint...', type:'health', done:true}],
+  '2025-12-06': [{title:'Self-care night', type:'health', done:true}],
+  '2025-12-11': [{title:'Deep clean desk', type:'academic', done:false}],
+  '2025-12-13': [{title:"Friend's dinner", type:'event-type', done:false}],
+  '2025-12-22': [{title:"My cat's vet visit", type:'health', done:true}],
+  '2025-12-23': [{title:'Grocery restock', type:'food', done:true}],
+  '2025-12-26': [{title:'Submit my report', type:'academic', done:false}],
+};
+
+let currentMonth = 11; // December (0-indexed)
+let currentYear = 2025;
+
+function renderCalendar() {
+  const grid = document.getElementById('calendarGrid');
+  grid.innerHTML = '';
+  const headers = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  headers.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'cal-header';
+    el.textContent = d;
+    grid.appendChild(el);
+  });
+
+  const firstDay = new Date(currentYear, currentMonth, 1);
+  let startDay = firstDay.getDay() - 1;
+  if (startDay < 0) startDay = 6;
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  const daysInPrev = new Date(currentYear, currentMonth, 0).getDate();
+
+  // Previous month days
+  for (let i = startDay - 1; i >= 0; i--) {
+    const el = createDayEl(daysInPrev - i, true, null);
+    grid.appendChild(el);
+  }
+
+  // Current month days
+  const today = new Date();
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday = (d === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear());
+    const dayEvents = events[dateStr] || [];
+    const el = createDayEl(d, false, dayEvents, isToday, dateStr);
+    grid.appendChild(el);
+  }
+
+  // Next month days
+  const totalCells = startDay + daysInMonth;
+  const remaining = (7 - (totalCells % 7)) % 7;
+  for (let i = 1; i <= remaining; i++) {
+    const el = createDayEl(i, true, null);
+    grid.appendChild(el);
+  }
+
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calMonthTitle').textContent = monthNames[currentMonth] + ' ' + currentYear;
+}
+
+function createDayEl(day, otherMonth, evts, isToday, dateStr) {
+  const el = document.createElement('div');
+  el.className = 'cal-day' + (otherMonth ? ' other-month' : '');
+  const numEl = document.createElement('div');
+  numEl.className = 'day-num' + (isToday ? ' today' : '');
+  numEl.textContent = day;
+  el.appendChild(numEl);
+
+  if (evts) {
+    evts.forEach(evt => {
+      const evEl = document.createElement('div');
+      evEl.className = 'cal-event ' + evt.type;
+      evEl.textContent = evt.title;
+      el.appendChild(evEl);
+      const doneEl = document.createElement('div');
+      doneEl.className = 'event-done ' + (evt.done ? 'checked' : 'unchecked');
+      doneEl.innerHTML = evt.done ? '&#9745; Done!' : '&#9744; Done!';
+      doneEl.style.cursor = 'pointer';
+      doneEl.onclick = () => {
+        evt.done = !evt.done;
+        renderCalendar();
+      };
+      el.appendChild(doneEl);
+    });
+  }
+
+  // Click to add event
+  if (!otherMonth && dateStr) {
+    el.ondblclick = () => {
+      const title = prompt('New event title:');
+      if (title) {
+        if (!events[dateStr]) events[dateStr] = [];
+        events[dateStr].push({title, type:'academic', done:false});
+        renderCalendar();
+      }
+    };
+  }
+  return el;
+}
+
+function changeMonth(dir) {
+  currentMonth += dir;
+  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+  renderCalendar();
+}
+
+function goToday() {
+  const now = new Date();
+  currentMonth = now.getMonth();
+  currentYear = now.getFullYear();
+  renderCalendar();
+}
+
+function setView(el) {
+  document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function showNewEvent() {
+  const dateStr = prompt('Event date (YYYY-MM-DD):');
+  const title = prompt('Event title:');
+  if (dateStr && title) {
+    if (!events[dateStr]) events[dateStr] = [];
+    events[dateStr].push({title, type:'academic', done:false});
+    renderCalendar();
+  }
+}
+
+renderCalendar();
+
+// Habit Tracker
+const habits = [
+  { name: 'Reading', icon: '&#128214;', checks: [1,1,1,1,0,0,0] },
+  { name: 'Meditate', icon: '&#9728;', checks: [1,1,0,1,1,0,0] },
+  { name: 'Journal', icon: '&#9998;', checks: [1,1,1,1,1,0,0] },
+  { name: 'Stretching', icon: '&#11088;', checks: [1,0,1,1,0,1,0] },
+];
+
+function renderHabits() {
+  const grid = document.getElementById('habitGrid');
+  grid.innerHTML = '';
+  habits.forEach((habit, hi) => {
+    const nameEl = document.createElement('div');
+    nameEl.className = 'habit-name';
+    nameEl.innerHTML = habit.icon + ' ' + habit.name;
+    grid.appendChild(nameEl);
+
+    habit.checks.forEach((checked, ci) => {
+      const chk = document.createElement('div');
+      chk.className = 'habit-check ' + (checked ? 'checked' : 'unchecked');
+      chk.innerHTML = checked ? '&#10003;' : '';
+      chk.onclick = () => {
+        habit.checks[ci] = checked ? 0 : 1;
+        renderHabits();
+      };
+      grid.appendChild(chk);
+    });
+
+    const pct = Math.round(habit.checks.filter(c => c).length / 7 * 100);
+    const pctEl = document.createElement('div');
+    pctEl.className = 'habit-pct';
+    pctEl.innerHTML = pct + '% <div class="mini-bar"><div class="mini-bar-fill" style="width:' + pct + '%"></div></div>';
+    grid.appendChild(pctEl);
+  });
+}
+renderHabits();
+
+function resetHabits() {
+  if (confirm('Reset all habits for this week?')) {
+    habits.forEach(h => h.checks = [0,0,0,0,0,0,0]);
+    renderHabits();
+  }
+}
+
+// Tasks
+function toggleTask(el) {
+  const textEl = el.nextElementSibling;
+  textEl.classList.toggle('done', el.checked);
+}
+
+// Update dates
+const now = new Date();
+const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const dateStr = monthNames[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+document.getElementById('planDate').textContent = dateStr;
+document.getElementById('weekPlanDate').textContent = dateStr;
+document.getElementById('todayDateDisplay').textContent = 'Today is: ' + dateStr;
+
+const monthLower = monthNames[now.getMonth()].toLowerCase();
+document.getElementById('monthNameDisplay').textContent = monthLower;
+
+const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+const daysLeft = daysInMonth - now.getDate();
+document.getElementById('daysLeftDisplay').textContent = daysLeft + ' more days left! \u{1F496}';
+
+// Save quote to localStorage
+const quoteInput = document.getElementById('quoteInput');
+quoteInput.value = localStorage.getItem('glowup_quote') || '';
+quoteInput.addEventListener('input', () => {
+  localStorage.setItem('glowup_quote', quoteInput.value);
+});
+</script>
+</body>
+</html>
